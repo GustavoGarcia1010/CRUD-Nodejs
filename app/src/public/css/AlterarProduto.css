@@ -1,0 +1,155 @@
+:root {
+    --warning: #f59e0b;
+    --warning-glow: rgba(245, 158, 11, 0.4);
+    --bg-dark: #0f172a;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e293b, #020617);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: var(--card-bg);
+    padding: 2.5rem;
+    border-radius: 32px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5);
+    animation: sharpPop 0.5s ease-out;
+}
+
+.titulo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--bg-dark);
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: -1px;
+}
+
+/* Estilo da Busca Superior */
+.secao-busca label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--warning);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+}
+
+.input-busca-wrapper {
+    display: flex;
+    gap: 10px;
+}
+
+.select-busca {
+    flex: 1;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    font-weight: 700;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+.btn-buscar {
+    padding: 0 1.2rem;
+    border-radius: 12px;
+    border: none;
+    background: var(--bg-dark);
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-buscar:hover { background: #334155; }
+
+.divisor {
+    height: 2px;
+    background: #f1f5f9;
+    margin: 2rem 0;
+}
+
+/* Formulário de Edição */
+.form-group { margin-bottom: 1.2rem; }
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+input, select {
+    width: 100%;
+    padding: 0.9rem;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    font-family: inherit;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--warning);
+    box-shadow: 0 0 0 4px var(--warning-glow);
+}
+
+.btn-acao {
+    width: 100%;
+    padding: 1.2rem;
+    border: none;
+    border-radius: 15px;
+    background: var(--warning);
+    color: white;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 1rem;
+}
+
+.btn-acao:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px var(--warning-glow);
+}
+
+.btn-voltar {
+    display: block;
+    text-align: center;
+    margin-top: 1.5rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+@keyframes sharpPop {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,203 @@
+  :root {
+            --primary: #2563eb;
+            --primary-glow: rgba(37, 99, 235, 0.6);
+            --warning: #f59e0b;
+            --warning-glow: rgba(245, 158, 11, 0.6);
+            --danger: #dc2626;
+            --danger-glow: rgba(220, 38, 38, 0.6);
+            --linkedin: #0077b5;
+            --linkedin-glow: rgba(0, 119, 181, 0.5);
+            --bg-dark: #0f172a;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-light: rgba(255, 255, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #1e293b, #020617);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px; /* Respiro para mobile */
+        }
+
+        /* Container Nítido e Responsivo */
+        .container {
+            background: var(--card-bg);
+            padding: 2.5rem; /* Ajustado para mobile */
+            border-radius: 32px;
+            box-shadow: 
+                0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                0 30px 60px -12px rgba(0, 0, 0, 0.5),
+                inset 0 0 0 1px var(--border-light);
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            animation: sharpPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @media (min-width: 768px) {
+            .container { padding: 3.5rem; border-radius: 40px; }
+        }
+
+        .titulo {
+            font-size: 1.75rem; /* Ajustado para mobile */
+            font-weight: 900;
+            color: var(--bg-dark);
+            text-align: center;
+            letter-spacing: -0.05em;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 768px) {
+            .titulo { font-size: 2.25rem; }
+        }
+
+        .descricao {
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .lista {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .lista li a {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-decoration: none;
+            padding: 1.1rem;
+            border-radius: 18px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            overflow: hidden;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        /* Efeito de brilho interno */
+        .lista li a::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease;
+            z-index: -1;
+        }
+
+        .lista li a:hover::before { width: 400%; height: 400%; }
+
+        /* Hover States */
+        .lista li a:hover {
+            transform: translateY(-5px) scale(1.02);
+            color: #ffffff !important;
+            border-color: transparent;
+        }
+
+        .lista li:nth-child(1) a, .lista li:nth-child(2) a { color: var(--primary); }
+        .lista li:nth-child(1) a:hover, .lista li:nth-child(2) a:hover {
+            background-color: var(--primary);
+            box-shadow: 0 15px 20px -5px var(--primary-glow);
+        }
+
+        .lista li:nth-child(3) a { color: var(--warning); }
+        .lista li:nth-child(3) a:hover {
+            background-color: var(--warning);
+            box-shadow: 0 15px 20px -5px var(--warning-glow);
+        }
+
+        .lista li:nth-child(4) a { color: var(--danger); }
+        .lista li:nth-child(4) a:hover {
+            background-color: var(--danger);
+            box-shadow: 0 15px 20px -5px var(--danger-glow);
+            animation: sharpVibrate 0.2s linear infinite;
+        }
+
+        /* Footer LinkedIn Section */
+        .divisor {
+            height: 2px;
+            background: #f1f5f9;
+            margin: 2rem 0;
+            border-radius: 2px;
+        }
+
+        .dev-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dev-footer p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .btn-linkedin {
+            text-decoration: none;
+            background: #ffffff;
+            color: var(--linkedin);
+            border: 2px solid #e2e8f0;
+            padding: 0.7rem 1.2rem;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-linkedin:hover {
+            background: var(--linkedin);
+            color: white;
+            border-color: var(--linkedin);
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px -5px var(--linkedin-glow);
+        }
+
+        /* Animações */
+        @keyframes sharpPop {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes sharpVibrate {
+            0% { transform: translateY(-5px) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(0.8deg); }
+            75% { transform: translateY(-5px) rotate(-0.8deg); }
+            100% { transform: translateY(-5px) rotate(0deg); }
+        }
+
+        .lista li a:active, .btn-linkedin:active { transform: scale(0.96); }

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alterar Produto | Sistema Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/AlterarProduto.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="titulo">
+            <i class="fas fa-edit"></i> ALTERAR PRODUTO
+        </h1>
+
+        <div class="secao-busca">
+            <label for="selecionar-produto">Pesquisar Produto para Editar</label>
+            <div class="input-busca-wrapper">
+                <select id="selecionar-produto" class="select-busca">
+                    <option value="" disabled selected>Procure pelo nome ou ID...</option>
+                    <option value="1">ID: 001 - Macbook Pro M3</option>
+                    <option value="2">ID: 002 - Teclado Mecânico</option>
+                    <option value="3">ID: 003 - Monitor 4K 27"</option>
+                </select>
+                <button class="btn-buscar"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <div class="divisor"></div>
+
+        <form class="form-edicao">
+            <div class="form-group">
+                <label>Nome do Produto</label>
+                <input type="text" value="Macbook Pro M3">
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Preço Atual (R$)</label>
+                    <input type="number" step="0.01" value="14500.00">
+                </div>
+                <div class="form-group">
+                    <label>Estoque</label>
+                    <input type="number" value="12">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Categoria</label>
+                <select>
+                    <option value="eletronicos" selected>Eletrônicos</option>
+                    <option value="informatica">Informática</option>
+                    <option value="perifericos">Periféricos</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-acao">
+                SALVAR ALTERAÇÕES
+            </button>
+        </form>
+
+        <a href="../public/index.html" class="btn-voltar">
+            <i class="fas fa-arrow-left"></i> VOLTAR AO MENU
+        </a>
+    </div>
+
+</body>
+</html>

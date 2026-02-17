@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listagem de Estoque | Sistema Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/ListarProdutos.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="header-lista">
+            <h1 class="titulo">
+                <i class="fas fa-boxes"></i> ESTOQUE ATUAL
+            </h1>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Buscar produto...">
+            </div>
+        </header>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Categoria</th>
+                        <th>Preço</th>
+                        <th>Estoque</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <span class="nome-prod">Macbook Pro M3</span>
+                        </td>
+                        <td><span class="tag">Eletrônicos</span></td>
+                        <td>R$ 14.500,00</td>
+                        <td><span class="badge">12 unid</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="nome-prod">Teclado Mecânico</span>
+                        </td>
+                        <td><span class="tag">Periféricos</span></td>
+                        <td>R$ 450,00</td>
+                        <td><span class="badge">45 unid</span></td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="nome-prod">Monitor 4K 27"</span>
+                        </td>
+                        <td><span class="tag">Informática</span></td>
+                        <td>R$ 2.800,00</td>
+                        <td><span class="badge warn">03 unid</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer-lista">
+            <a href="../public/index.html" class="btn-voltar">
+                <i class="fas fa-arrow-left"></i> VOLTAR AO MENU
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

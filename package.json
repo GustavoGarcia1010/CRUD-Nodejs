@@ -1,0 +1,28 @@
+{
+  "name": "crud_produtos",
+  "version": "1.0.0",
+  "description": "CRUD em nodejs para gestão de produtos e estoque.",
+  "homepage": "https://github.com/GustavoGarcia1010/CRUDO_Node.js#readme",
+  "bugs": {
+    "url": "https://github.com/GustavoGarcia1010/CRUDO_Node.js/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GustavoGarcia1010/CRUDO_Node.js.git"
+  },
+  "license": "ISC",
+  "author": "Gustavo Véri",
+  "type": "commonjs",
+  "main": "sever.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "mysql2": "^3.17.2"
+  }
+}

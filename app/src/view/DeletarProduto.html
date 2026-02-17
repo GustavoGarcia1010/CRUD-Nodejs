@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remover Produto | Sistema Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/DeletarProduto.css">
+</head>
+<body>
+
+    <div class="container">
+        <header class="aviso-header">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h1 class="titulo">REMOVER PRODUTO</h1>
+            <p class="subtitulo">Esta ação não poderá ser desfeita.</p>
+        </header>
+
+        <div class="secao-busca">
+            <label for="buscar-deletar">Selecione o Item para Exclusão</label>
+            <select id="buscar-deletar" class="select-perigo">
+                <option value="" disabled selected>Pesquisar por Nome ou ID...</option>
+                <option value="1">ID: 001 - Macbook Pro M3 (Estoque: 12)</option>
+                <option value="2">ID: 002 - Teclado Mecânico (Estoque: 45)</option>
+                <option value="3">ID: 003 - Monitor 4K 27" (Estoque: 03)</option>
+            </select>
+        </div>
+
+        <div class="card-detalhes">
+            <p><strong>Produto selecionado:</strong></p>
+            <div class="info-item">
+                <span>Nenhum item selecionado</span>
+            </div>
+        </div>
+
+        <button class="btn-acao-perigo">
+            <i class="fas fa-trash-alt"></i> CONFIRMAR EXCLUSÃO
+        </button>
+
+        <a href="../public/index.html" class="btn-voltar">
+            <i class="fas fa-arrow-left"></i> DESISTIR E VOLTAR
+        </a>
+    </div>
+
+</body>
+</html>

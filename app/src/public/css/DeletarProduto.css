@@ -1,0 +1,158 @@
+:root {
+    --danger: #dc2626;
+    --danger-glow: rgba(220, 38, 38, 0.4);
+    --bg-dark: #0f172a;
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #f1f5f9;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: radial-gradient(circle at top left, #1e293b, #020617);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: var(--card-bg);
+    padding: 3rem 2.5rem;
+    border-radius: 32px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    animation: sharpPop 0.5s ease-out;
+}
+
+.aviso-header i {
+    font-size: 3rem;
+    color: var(--danger);
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 10px var(--danger-glow));
+}
+
+.titulo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--bg-dark);
+    letter-spacing: -1px;
+}
+
+.subtitulo {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+/* Busca e Seleção */
+.secao-busca {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.secao-busca label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.select-perigo {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
+    font-weight: 700;
+    background: #fff5f5; /* Tom levemente avermelhado */
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.select-perigo:focus {
+    outline: none;
+    border-color: var(--danger);
+    box-shadow: 0 0 0 4px var(--danger-glow);
+}
+
+/* Card de Detalhes */
+.card-detalhes {
+    background: #f8fafc;
+    border: 2px dashed #e2e8f0;
+    padding: 1.5rem;
+    border-radius: 16px;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.info-item {
+    margin-top: 0.5rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* Botão com Vibração Ativa */
+.btn-acao-perigo {
+    width: 100%;
+    padding: 1.2rem;
+    border: none;
+    border-radius: 15px;
+    background: var(--danger);
+    color: white;
+    font-weight: 900;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    animation: sharpVibrate 0.3s linear infinite; /* Vibra o tempo todo para alertar */
+}
+
+.btn-acao-perigo:hover {
+    transform: scale(1.03);
+    background: #b91c1c;
+    box-shadow: 0 15px 30px var(--danger-glow);
+}
+
+.btn-voltar {
+    display: block;
+    margin-top: 1.5rem;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 800;
+    font-size: 0.85rem;
+    transition: 0.2s;
+}
+
+.btn-voltar:hover { color: var(--bg-dark); }
+
+/* Animações */
+@keyframes sharpPop {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sharpVibrate {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(0.5deg); }
+    75% { transform: rotate(-0.5deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.btn-acao-perigo:active { transform: scale(0.95); animation: none; }

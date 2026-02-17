@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Produto | Sistema Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/CadastroProduto.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1 class="titulo">
+            <i class="fas fa-plus-circle"></i> NOVO PRODUTO
+        </h1>
+
+        <form action="/produto/cadastrar" method="POST">
+            <div class="form-group">
+                <label for="nome">Nome do Produto</label>
+                <input type="text" id="nome" name="nome" placeholder="Ex: Teclado Mecânico RGB" required>
+            </div>
+
+            <div class="form-group">
+                <label for="idCategoria">Categoria</label>
+                <select id="idCategoria" name="IdCategoria" required>
+    <option value="" disabled selected>Carregando categorias...</option>
+</select>
+
+<script>
+    fetch('/api/categorias')
+        .then(res => res.json())
+        .then(categorias => {
+            const select = document.getElementById('idCategoria');
+            select.innerHTML = '<option value="" disabled selected>Selecione uma categoria</option>';
+            
+            categorias.forEach(cat => {
+                const option = document.createElement('option');
+                // IMPORTANTE: Aqui deve ser o nome da coluna ID da sua tabela Categoria
+                // No seu SQL você criou como "IdCategoria"
+                option.value = cat.IdCategoria; 
+                option.textContent = cat.Nome;
+                select.appendChild(option);
+            });
+        });
+</script>
+            </div>
+
+            <div class="form-group">
+                <label for="preco">Preço (R$)</label>
+                <input type="number" id="preco" name="preco" step="0.01" placeholder="0,00" required>
+            </div>
+            <button type="submit" class="btn-acao">
+                FINALIZAR CADASTRO
+            </button>
+        </form> 
+        
+        <a href="/" class="btn-voltar">
+            <i class="fas fa-arrow-left"></i> VOLTAR AO MENU
+        </a>
+    </div>
+
+ 
+</body>
+</html>

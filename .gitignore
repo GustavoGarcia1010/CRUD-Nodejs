@@ -1,0 +1,18 @@
+# Ambiente / Segurança
+.env
+.env.local
+.env.sample
+
+# Dependências (Node)
+node_modules/
+npm-debug.log*
+
+# Logs do Sistema
+logs
+*.log
+
+# IDEs e Ferramentas
+.vscode/
+.idea/
+.DS_Store
+dist/
