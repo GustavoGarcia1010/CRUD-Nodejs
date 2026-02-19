@@ -6,15 +6,13 @@
     <title>Listagem de Estoque | Sistema Pro</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="css/ListarProdutos.css">
+    <link rel="stylesheet" href="/css/ListarProdutos.css">
 </head>
 <body>
 
     <div class="container">
         <header class="header-lista">
-            <h1 class="titulo">
-                <i class="fas fa-boxes"></i> ESTOQUE ATUAL
-            </h1>
+            <h1 class="titulo"><i class="fas fa-boxes"></i> ESTOQUE ATUAL</h1>
             <div class="search-box">
                 <i class="fas fa-search"></i>
                 <input type="text" placeholder="Buscar produto...">
@@ -28,44 +26,62 @@
                         <th>Produto</th>
                         <th>Categoria</th>
                         <th>Preço</th>
-                        <th>Estoque</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>
-                            <span class="nome-prod">Macbook Pro M3</span>
-                        </td>
-                        <td><span class="tag">Eletrônicos</span></td>
-                        <td>R$ 14.500,00</td>
-                        <td><span class="badge">12 unid</span></td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="nome-prod">Teclado Mecânico</span>
-                        </td>
-                        <td><span class="tag">Periféricos</span></td>
-                        <td>R$ 450,00</td>
-                        <td><span class="badge">45 unid</span></td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <span class="nome-prod">Monitor 4K 27"</span>
-                        </td>
-                        <td><span class="tag">Informática</span></td>
-                        <td>R$ 2.800,00</td>
-                        <td><span class="badge warn">03 unid</span></td>
-                    </tr>
-                </tbody>
+                <tbody id="tabela-produtos">
+                    </tbody>
             </table>
         </div>
 
         <div class="footer-lista">
-            <a href="../public/index.html" class="btn-voltar">
+            <a href="/" class="btn-voltar">
                 <i class="fas fa-arrow-left"></i> VOLTAR AO MENU
             </a>
         </div>
     </div>
+
+<script>
+    async function carregarProdutos() {
+        try {
+            const resposta = await fetch('/api/produtos');
+            const produtos = await resposta.json();
+            
+            // CORREÇÃO 2: BUSCANDO O ID CORRETO DO TBODY
+            const tbody = document.getElementById('tabela-produtos');
+
+            if (!produtos || produtos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" style="text-align:center">Nenhum produto encontrado.</td></tr>';
+                return;
+            }
+
+            // CORREÇÃO 3: VERIFICAÇÃO DE MAIÚSCULAS/MINÚSCULAS DAS COLUNAS
+            tbody.innerHTML = produtos.map(p => {
+                // Garantindo que pegamos o ID independente de ser 'id' ou 'IdProduto'
+                const idAtual = p.id || p.IdProduto;
+                
+                return `
+                <tr>
+                    <td><span class="nome-prod">${p.Nome || p.nome}</span></td>
+                    <td><span class="tag">${p.IdCategoria || 'S/C'}</span></td>
+                    <td>R$ ${parseFloat(p.Preco || p.preco).toFixed(2)}</td>
+                    <td>
+                        <a href="/produto/deletar/${idAtual}" onclick="return confirm('Deseja realmente excluir?')" style="color: #e74c3c; font-size: 1.2rem;">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+
+        } catch (erro) {
+            console.error("Erro ao carregar produtos:", erro);
+            document.getElementById('tabela-produtos').innerHTML = '<tr><td colspan="4" style="color:red">Erro ao conectar com o servidor.</td></tr>';
+        }
+    }
+
+    carregarProdutos();
+</script>
 
 </body>
 </html>

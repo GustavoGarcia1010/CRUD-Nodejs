@@ -1,32 +1,37 @@
 const Produto = require('../model/Produto');
 
 const ProdutoController = {
-    cadastrar: (req, res) => { // Corrigido aqui: adicionado a seta =>
-        // O log abaixo vai mostrar se o IdCategoria está vindo do HTML
-        console.log("=== CONTEÚDO DO FORMULÁRIO ===", req.body);
-
-        const novosDados = req.body;
-        
-        Produto.criar(novosDados, (err, resultado) => {
-            if (err) {
-                console.log("ERRO AO SALVAR:", err.sqlMessage);
-                return res.status(500).send("Erro no banco: " + err.sqlMessage);
-            }
-            res.redirect('/');
-        });
-    }, // <-- VÍRGULA OBRIGATÓRIA AQUI
-
     listar: (req, res) => {
         Produto.buscarTodos((err, produtos) => {
-            if (err) return res.status(500).send("Erro ao listar.");
+            if (err) return res.status(500).json({ erro: "Erro ao listar" });
             res.json(produtos);
         });
     },
 
+    buscarUm: (req, res) => {
+        Produto.buscarPorId(req.params.id, (err, produto) => {
+            if (err || !produto) return res.status(404).json({ erro: "Não encontrado" });
+            res.json(produto);
+        });
+    },
+
+    cadastrar: (req, res) => {
+        Produto.criar(req.body, (err) => {
+            if (err) return res.status(500).send("Erro ao cadastrar");
+            res.redirect('/listar-produtos');
+        });
+    },
+
+    editar: (req, res) => {
+        Produto.atualizar(req.params.id, req.body, (err) => {
+            if (err) return res.status(500).send("Erro ao atualizar");
+            res.redirect('/listar-produtos');
+        });
+    },
+
     deletar: (req, res) => {
-        const id = req.params.id;
-        Produto.excluir(id, (err) => {
-            if (err) return res.status(500).send("Erro ao deletar.");
+        Produto.excluir(req.params.id, (err) => {
+            if (err) return res.status(500).send("Erro ao deletar");
             res.redirect('/listar-produtos');
         });
     }

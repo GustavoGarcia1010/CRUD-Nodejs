@@ -2,69 +2,93 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alterar Produto | Sistema Pro</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/AlterarProduto.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link rel="stylesheet" href="css/AlterarProduto.css">
 </head>
 <body>
-
     <div class="container">
-        <h1 class="titulo">
-            <i class="fas fa-edit"></i> ALTERAR PRODUTO
-        </h1>
-
-        <div class="secao-busca">
+        <h1 class="titulo"><i class="fas fa-edit"></i> ALTERAR PRODUTO</h1>
+        
+        <div class="form-group">
             <label for="selecionar-produto">Pesquisar Produto para Editar</label>
-            <div class="input-busca-wrapper">
-                <select id="selecionar-produto" class="select-busca">
-                    <option value="" disabled selected>Procure pelo nome ou ID...</option>
-                    <option value="1">ID: 001 - Macbook Pro M3</option>
-                    <option value="2">ID: 002 - Teclado Mecânico</option>
-                    <option value="3">ID: 003 - Monitor 4K 27"</option>
-                </select>
-                <button class="btn-buscar"><i class="fas fa-search"></i></button>
-            </div>
+            <select id="selecionar-produto" class="select-busca">
+                <option value="" disabled selected>Carregando produtos...</option>
+            </select>
         </div>
 
-        <div class="divisor"></div>
-
-        <form class="form-edicao">
+        <form id="form-alterar" class="form-edicao" method="POST">
             <div class="form-group">
                 <label>Nome do Produto</label>
-                <input type="text" value="Macbook Pro M3">
+                <input type="text" name="nome" id="edit-nome" placeholder="Ex: Cadeira Gamer" required>
             </div>
 
             <div class="row">
                 <div class="form-group">
-                    <label>Preço Atual (R$)</label>
-                    <input type="number" step="0.01" value="14500.00">
+                    <label>Preço (R$)</label>
+                    <input type="number" step="0.01" name="preco" id="edit-preco" placeholder="0.00" required>
                 </div>
                 <div class="form-group">
-                    <label>Estoque</label>
-                    <input type="number" value="12">
+                    <label>ID da Categoria</label>
+                    <input type="number" name="IdCategoria" id="edit-categoria" placeholder="Ex: 1" required>
                 </div>
             </div>
 
-            <div class="form-group">
-                <label>Categoria</label>
-                <select>
-                    <option value="eletronicos" selected>Eletrônicos</option>
-                    <option value="informatica">Informática</option>
-                    <option value="perifericos">Periféricos</option>
-                </select>
-            </div>
-
-            <button type="submit" class="btn-acao">
-                SALVAR ALTERAÇÕES
-            </button>
+            <button type="submit" class="btn-acao">SALVAR ALTERAÇÕES</button>
         </form>
 
-        <a href="../public/index.html" class="btn-voltar">
-            <i class="fas fa-arrow-left"></i> VOLTAR AO MENU
-        </a>
+        <a href="/" class="btn-voltar"><i class="fas fa-arrow-left"></i> VOLTAR AO MENU</a>
     </div>
 
+    <script>
+        const select = document.getElementById('selecionar-produto');
+        const form = document.getElementById('form-alterar');
+
+        // 1. Carrega a lista de produtos no select
+        async function carregarSelect() {
+            try {
+                const res = await fetch('/api/produtos');
+                const dados = await res.json();
+                
+                select.innerHTML = '<option value="" disabled selected>Selecione um produto...</option>';
+                
+                dados.forEach(p => {
+                    // Tenta pegar o ID de qualquer forma que o SQL retorne
+                    const id = p.id || p.IdProduto || p.ID;
+                    const nome = p.Nome || p.nome;
+                    select.innerHTML += `<option value="${id}">${nome} (ID: ${id})</option>`;
+                });
+            } catch (err) {
+                console.error("Erro ao carregar lista:", err);
+                select.innerHTML = '<option value="">Erro ao carregar produtos</option>';
+            }
+        }
+
+        // 2. Preenche o formulário ao selecionar um item
+        select.addEventListener('change', async () => {
+            try {
+                const idSelecionado = select.value;
+                const res = await fetch(`/api/produto/${idSelecionado}`);
+                const p = await res.json();
+
+                if (p) {
+                    // Preenche os campos pegando as propriedades do JSON (independente de maiúsculas)
+                    document.getElementById('edit-nome').value = p.Nome || p.nome || '';
+                    document.getElementById('edit-preco').value = p.Preco || p.preco || '';
+                    document.getElementById('edit-categoria').value = p.IdCategoria || p.idcategoria || p.ID_CATEGORIA || '';
+                    
+                    // IMPORTANTE: Define a rota de destino do POST com o ID selecionado
+                    form.action = `/produto/editar/${idSelecionado}`;
+                    
+                    console.log("Rota de atualização definida para:", form.action);
+                }
+            } catch (err) {
+                alert("Erro ao buscar detalhes do produto.");
+                console.error(err);
+            }
+        });
+
+        carregarSelect();
+    </script>
 </body>
 </html>

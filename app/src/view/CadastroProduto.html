@@ -26,22 +26,28 @@
                 <select id="idCategoria" name="IdCategoria" required>
     <option value="" disabled selected>Carregando categorias...</option>
 </select>
-
-<script>
+ <script>
     fetch('/api/categorias')
-        .then(res => res.json())
+        .then(res => {
+            if (!res.ok) throw new Error('Erro ao buscar categorias');
+            return res.json();
+        })
         .then(categorias => {
             const select = document.getElementById('idCategoria');
             select.innerHTML = '<option value="" disabled selected>Selecione uma categoria</option>';
             
             categorias.forEach(cat => {
                 const option = document.createElement('option');
-                // IMPORTANTE: Aqui deve ser o nome da coluna ID da sua tabela Categoria
-                // No seu SQL você criou como "IdCategoria"
-                option.value = cat.IdCategoria; 
+                // IMPORTANTE: Verifique se no seu banco o nome é IdCategoria ou id
+                option.value = cat.IdCategoria || cat.id; 
                 option.textContent = cat.Nome;
                 select.appendChild(option);
             });
+        })
+        .catch(err => {
+            console.error("Erro no Fetch:", err);
+            const select = document.getElementById('idCategoria');
+            select.innerHTML = '<option value="" disabled>Erro ao carregar categorias</option>';
         });
 </script>
             </div>
